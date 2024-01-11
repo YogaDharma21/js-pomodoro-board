@@ -1,0 +1,35 @@
+(function (root) {
+  "use strict";
+
+  const DEFAULT_DURATIONS = {
+    focus: 25 * 60,
+    shortBreak: 5 * 60,
+    longBreak: 15 * 60,
+  };
+
+  function createTimerState(options) {
+    const opts = options || {};
+    const durations = { ...DEFAULT_DURATIONS, ...(opts.durations || {}) };
+    const mode = durations[opts.mode] ? opts.mode : "focus";
+    return {
+      mode,
+      durations,
+      remainingSeconds: typeof opts.remainingSeconds === "number" ? opts.remainingSeconds : durations[mode],
+      running: Boolean(opts.running),
+      completedFocusCount: Number.isInteger(opts.completedFocusCount) ? opts.completedFocusCount : 0,
+      longBreakInterval: Number.isInteger(opts.longBreakInterval) && opts.longBreakInterval > 0 ? opts.longBreakInterval : 4,
+      activeTaskId: opts.activeTaskId || null,
+    };
+  }
+
+  const api = {
+    DEFAULT_DURATIONS,
+    createTimerState,
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  } else {
+    root.PomodoroTimer = api;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
