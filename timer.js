@@ -22,9 +22,17 @@
     };
   }
 
+  function formatClock(totalSeconds) {
+    const safe = Math.floor(totalSeconds);
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
+    formatClock,
   };
 
   if (typeof module !== "undefined" && module.exports) {
