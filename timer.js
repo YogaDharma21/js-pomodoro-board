@@ -29,10 +29,25 @@
     return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
   }
 
+  function startTimer(state) {
+    return { ...state, running: true };
+  }
+
+  function pauseTimer(state) {
+    return { ...state, running: false };
+  }
+
+  function resetTimer(state) {
+    return { ...state, running: false, remainingSeconds: state.durations[state.mode] };
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
     formatClock,
+    startTimer,
+    pauseTimer,
+    resetTimer,
   };
 
   if (typeof module !== "undefined" && module.exports) {
