@@ -41,6 +41,16 @@
     return { ...state, running: false, remainingSeconds: state.durations[state.mode] };
   }
 
+  function switchMode(state, mode) {
+    if (!state.durations[mode]) return state;
+    return {
+      ...state,
+      mode,
+      running: false,
+      remainingSeconds: state.durations[mode],
+    };
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
@@ -48,6 +58,7 @@
     startTimer,
     pauseTimer,
     resetTimer,
+    switchMode,
   };
 
   if (typeof module !== "undefined" && module.exports) {
