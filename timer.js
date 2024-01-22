@@ -51,6 +51,15 @@
     };
   }
 
+  function tickTimer(state) {
+
+    const nextSec = state.remainingSeconds - 1;
+    if (nextSec > 0) {
+      return { state: { ...state, remainingSeconds: nextSec }, event: "tick", completedTaskId: null };
+    }
+    return { state: { ...state, running: false, remainingSeconds: 0 }, event: "done", completedTaskId: state.activeTaskId };
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
@@ -59,6 +68,7 @@
     pauseTimer,
     resetTimer,
     switchMode,
+    tickTimer,
   };
 
   if (typeof module !== "undefined" && module.exports) {
