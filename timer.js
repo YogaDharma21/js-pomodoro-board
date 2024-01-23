@@ -57,7 +57,20 @@
     if (nextSec > 0) {
       return { state: { ...state, remainingSeconds: nextSec }, event: "tick", completedTaskId: null };
     }
-    return { state: { ...state, running: false, remainingSeconds: 0 }, event: "done", completedTaskId: state.activeTaskId };
+    if (state.mode === "focus") {
+        const nextCount = state.completedFocusCount + 1;
+        const nextMode = "shortBreak";
+        return {
+          state: { ...state, mode: nextMode, running: false, remainingSeconds: state.durations[nextMode], completedFocusCount: nextCount },
+          event: "focus-complete",
+          completedTaskId: state.activeTaskId,
+        };
+    }
+    return {
+      state: { ...state, mode: "focus", running: false, remainingSeconds: state.durations.focus },
+      event: "break-complete",
+      completedTaskId: null,
+    };
   }
 
   const api = {
