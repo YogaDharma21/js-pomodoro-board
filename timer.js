@@ -73,6 +73,16 @@
     };
   }
 
+  function skipPhase(state) {
+    const nextMode = state.mode === "focus" ? "shortBreak" : "focus";
+    return {
+      ...state,
+      mode: nextMode,
+      running: false,
+      remainingSeconds: state.durations[nextMode],
+    };
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
@@ -82,6 +92,7 @@
     resetTimer,
     switchMode,
     tickTimer,
+    skipPhase,
   };
 
   if (typeof module !== "undefined" && module.exports) {
