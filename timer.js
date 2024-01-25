@@ -59,7 +59,7 @@
     }
     if (state.mode === "focus") {
         const nextCount = state.completedFocusCount + 1;
-        const nextMode = "shortBreak";
+        const nextMode = nextCount % state.longBreakInterval === 0 ? "longBreak" : "shortBreak";
         return {
           state: { ...state, mode: nextMode, running: false, remainingSeconds: state.durations[nextMode], completedFocusCount: nextCount },
           event: "focus-complete",
