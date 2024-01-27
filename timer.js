@@ -83,6 +83,26 @@
     };
   }
 
+  function clampMinutes(raw, fallbackMinutes) {
+    const n = Math.floor(Number(raw));
+    if (!Number.isFinite(n) || n < 1) return fallbackMinutes;
+    return Math.min(120, n);
+  }
+
+  function updateDurations(state, minutesMap) {
+    const m = minutesMap || {};
+    const durations = {
+      focus: clampMinutes(m.focus, Math.round(state.durations.focus / 60)) * 60,
+      shortBreak: clampMinutes(m.shortBreak, Math.round(state.durations.shortBreak / 60)) * 60,
+      longBreak: clampMinutes(m.longBreak, Math.round(state.durations.longBreak / 60)) * 60,
+    };
+    return {
+      ...state,
+      durations,
+      remainingSeconds: state.running ? state.remainingSeconds : durations[state.mode],
+    };
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
@@ -93,6 +113,7 @@
     switchMode,
     tickTimer,
     skipPhase,
+    updateDurations,
   };
 
   if (typeof module !== "undefined" && module.exports) {
