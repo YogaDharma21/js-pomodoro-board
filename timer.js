@@ -52,7 +52,9 @@
   }
 
   function tickTimer(state) {
-
+    if (!state.running) {
+      return { state, event: null, completedTaskId: null };
+    }
     const nextSec = state.remainingSeconds - 1;
     if (nextSec > 0) {
       return { state: { ...state, remainingSeconds: nextSec }, event: "tick", completedTaskId: null };
