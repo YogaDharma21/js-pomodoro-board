@@ -103,6 +103,10 @@
     };
   }
 
+  function assignActiveTask(state, taskId) {
+    return { ...state, activeTaskId: taskId || null };
+  }
+
   const api = {
     DEFAULT_DURATIONS,
     createTimerState,
@@ -114,6 +118,7 @@
     tickTimer,
     skipPhase,
     updateDurations,
+    assignActiveTask,
   };
 
   if (typeof module !== "undefined" && module.exports) {
