@@ -28,3 +28,14 @@ test("PomodoroTimer cycles focus->shortBreak and triggers longBreak on 4th focus
   assert.equal(fourth.state.mode, "longBreak");
   assert.equal(fourth.state.completedFocusCount, 4);
 });
+
+test("PomodoroTimer clamps custom durations and skips phases cleanly", () => {
+  let st = Timer.createTimerState({ activeTaskId: "t1" });
+  st = Timer.updateDurations(st, { focus: 0, shortBreak: 10, longBreak: 200 });
+  assert.equal(st.durations.focus, 25 * 60);
+  assert.equal(st.durations.shortBreak, 10 * 60);
+  assert.equal(st.durations.longBreak, 120 * 60);
+  st = Timer.skipPhase(st);
+  assert.equal(st.mode, "shortBreak");
+  assert.equal(st.activeTaskId, "t1");
+});
