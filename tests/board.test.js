@@ -16,3 +16,15 @@ test("PomodoroTimer formats MM:SS and toggles start/pause/reset", () => {
   st = Timer.resetTimer(st);
   assert.equal(st.remainingSeconds, 1500);
 });
+
+test("PomodoroTimer cycles focus->shortBreak and triggers longBreak on 4th focus", () => {
+  let st = Timer.createTimerState({ remainingSeconds: 1, running: true, completedFocusCount: 0 });
+  const first = Timer.tickTimer(st);
+  assert.equal(first.event, "focus-complete");
+  assert.equal(first.state.mode, "shortBreak");
+  assert.equal(first.state.completedFocusCount, 1);
+  const fourthInput = Timer.createTimerState({ remainingSeconds: 1, running: true, completedFocusCount: 3 });
+  const fourth = Timer.tickTimer(fourthInput);
+  assert.equal(fourth.state.mode, "longBreak");
+  assert.equal(fourth.state.completedFocusCount, 4);
+});
