@@ -11,6 +11,21 @@
     <header class="top-header">
       <h1 class="brand">Pomodoro Study Board</h1>
     </header>
+    <section class="card timer-hero" aria-label="Study timer">
+      <div class="phase-pills">
+        <button class="phase-pill is-active" type="button" data-phase="focus">Focus</button>
+        <button class="phase-pill" type="button" data-phase="shortBreak">Short Break</button>
+        <button class="phase-pill" type="button" data-phase="longBreak">Long Break</button>
+      </div>
+      <span class="badge phase-chip num" id="timer-sessions">0 Focus Sessions</span>
+      <div class="clock-display num" id="timer-clock">25:00</div>
+      <p class="kpi-label" id="active-task-banner" style="margin-bottom:16px;">No task linked</p>
+      <div class="timer-actions">
+        <button class="btn btn-primary" id="timer-start-btn" type="button">Start</button>
+        <button class="btn" id="timer-reset-btn" type="button">Reset</button>
+        <button class="btn" id="timer-skip-btn" type="button">Skip Phase</button>
+      </div>
+    </section>
   </div>
   <script src="timer.js"></script>
 </body>
