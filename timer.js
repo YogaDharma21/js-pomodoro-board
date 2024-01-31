@@ -51,6 +51,11 @@
     };
   }
 
+  function resolveNextMode(mode, nextFocusCount, interval) {
+    if (mode !== "focus") return "focus";
+    return nextFocusCount % interval === 0 ? "longBreak" : "shortBreak";
+  }
+
   function tickTimer(state) {
     if (!state.running) {
       return { state, event: null, completedTaskId: null };
@@ -61,7 +66,7 @@
     }
     if (state.mode === "focus") {
         const nextCount = state.completedFocusCount + 1;
-        const nextMode = nextCount % state.longBreakInterval === 0 ? "longBreak" : "shortBreak";
+        const nextMode = resolveNextMode("focus", nextCount, state.longBreakInterval);
         return {
           state: { ...state, mode: nextMode, running: false, remainingSeconds: state.durations[nextMode], completedFocusCount: nextCount },
           event: "focus-complete",
@@ -76,7 +81,7 @@
   }
 
   function skipPhase(state) {
-    const nextMode = state.mode === "focus" ? "shortBreak" : "focus";
+    const nextMode = resolveNextMode(state.mode, state.completedFocusCount + 1, state.longBreakInterval);
     return {
       ...state,
       mode: nextMode,
@@ -117,6 +122,7 @@
     pauseTimer,
     resetTimer,
     switchMode,
+    resolveNextMode,
     tickTimer,
     skipPhase,
     updateDurations,
