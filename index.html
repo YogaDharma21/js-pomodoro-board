@@ -25,6 +25,15 @@
         <button class="btn" id="timer-reset-btn" type="button">Reset</button>
         <button class="btn" id="timer-skip-btn" type="button">Skip Phase</button>
       </div>
+      <form class="settings-row" id="duration-form">
+        <label class="kpi-label" for="dur-focus">Focus (m)</label>
+        <input class="input num" id="dur-focus" type="number" min="1" max="120" value="25" style="width:76px;">
+        <label class="kpi-label" for="dur-short">Short (m)</label>
+        <input class="input num" id="dur-short" type="number" min="1" max="120" value="5" style="width:76px;">
+        <label class="kpi-label" for="dur-long">Long (m)</label>
+        <input class="input num" id="dur-long" type="number" min="1" max="120" value="15" style="width:76px;">
+        <button class="btn" type="submit">Apply Durations</button>
+      </form>
     </section>
   </div>
   <script src="timer.js"></script>
