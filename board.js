@@ -26,10 +26,33 @@
     };
   }
 
+  function createTask(input, idGen, nowFn) {
+    const check = validateTaskInput(input);
+    if (!check.ok) return { ok: false, errors: check.errors, task: null };
+    const gen = typeof idGen === "function" ? idGen : defaultIdGen;
+    const now = typeof nowFn === "function" ? nowFn() : Date.now();
+    const task = {
+      id: gen(),
+      ...check.value,
+      completedPomodoros: 0,
+      createdAt: now,
+      updatedAt: now,
+    };
+    return { ok: true, errors: [], task };
+  }
+
+  function addTask(tasks, input, idGen, nowFn) {
+    const res = createTask(input, idGen, nowFn);
+    if (!res.ok) return { ok: false, tasks, task: null, errors: res.errors };
+    return { ok: true, tasks: tasks.concat(res.task), task: res.task, errors: [] };
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
     validateTaskInput,
+    createTask,
+    addTask,
   };
 
   if (typeof module !== "undefined" && module.exports) {
