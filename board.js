@@ -47,12 +47,25 @@
     return { ok: true, tasks: tasks.concat(res.task), task: res.task, errors: [] };
   }
 
+  function moveTask(tasks, taskId, targetStatus, nowFn) {
+
+    const now = typeof nowFn === "function" ? nowFn() : Date.now();
+    let found = false;
+    const next = tasks.map((t) => {
+      if (t.id !== taskId) return t;
+      found = true;
+      return { ...t, status: targetStatus, updatedAt: now };
+    });
+    return { ok: found, tasks: next };
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
     validateTaskInput,
     createTask,
     addTask,
+    moveTask,
   };
 
   if (typeof module !== "undefined" && module.exports) {
