@@ -59,6 +59,14 @@
     return { ok: found, tasks: next };
   }
 
+  function cycleTaskStatus(tasks, taskId, direction, nowFn) {
+    const task = tasks.find((t) => t.id === taskId);
+    if (!task) return tasks;
+    const idx = COLUMNS.indexOf(task.status);
+    const nextIdx = (idx + (direction < 0 ? -1 : 1) + COLUMNS.length) % COLUMNS.length;
+    return moveTask(tasks, taskId, COLUMNS[nextIdx], nowFn).tasks;
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -66,6 +74,7 @@
     createTask,
     addTask,
     moveTask,
+    cycleTaskStatus,
   };
 
   if (typeof module !== "undefined" && module.exports) {
