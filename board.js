@@ -67,6 +67,13 @@
     return moveTask(tasks, taskId, COLUMNS[nextIdx], nowFn).tasks;
   }
 
+  function toggleTaskDone(tasks, taskId, nowFn) {
+    const task = tasks.find((t) => t.id === taskId);
+    if (!task) return tasks;
+    const nextStatus = task.status === "done" ? "backlog" : "done";
+    return moveTask(tasks, taskId, nextStatus, nowFn).tasks;
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -75,6 +82,7 @@
     addTask,
     moveTask,
     cycleTaskStatus,
+    toggleTaskDone,
   };
 
   if (typeof module !== "undefined" && module.exports) {
