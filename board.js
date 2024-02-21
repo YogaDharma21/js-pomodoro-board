@@ -91,6 +91,13 @@
     return { ok: updated, tasks: next };
   }
 
+  function incrementTaskPomodoro(tasks, taskId, nowFn) {
+    const now = typeof nowFn === "function" ? nowFn() : Date.now();
+    return tasks.map((t) =>
+      t.id === taskId ? { ...t, completedPomodoros: (t.completedPomodoros || 0) + 1, updatedAt: now } : t
+    );
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -102,6 +109,7 @@
     toggleTaskDone,
     deleteTask,
     editTaskTitle,
+    incrementTaskPomodoro,
   };
 
   if (typeof module !== "undefined" && module.exports) {
