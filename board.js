@@ -74,6 +74,23 @@
     return moveTask(tasks, taskId, nextStatus, nowFn).tasks;
   }
 
+  function deleteTask(tasks, taskId) {
+    return tasks.filter((t) => t.id !== taskId);
+  }
+
+  function editTaskTitle(tasks, taskId, newTitle, nowFn) {
+    const clean = String(newTitle || "").trim().replace(/\s+/g, " ").slice(0, 100);
+    if (!clean) return { ok: false, tasks };
+    const now = typeof nowFn === "function" ? nowFn() : Date.now();
+    let updated = false;
+    const next = tasks.map((t) => {
+      if (t.id !== taskId) return t;
+      updated = true;
+      return { ...t, title: clean, updatedAt: now };
+    });
+    return { ok: updated, tasks: next };
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -83,6 +100,8 @@
     moveTask,
     cycleTaskStatus,
     toggleTaskDone,
+    deleteTask,
+    editTaskTitle,
   };
 
   if (typeof module !== "undefined" && module.exports) {
