@@ -98,6 +98,14 @@
     );
   }
 
+  function groupTasksByColumn(tasks) {
+    const grouped = { backlog: [], doing: [], done: [] };
+    tasks.forEach((t) => {
+      if (grouped[t.status]) grouped[t.status].push(t);
+    });
+    return grouped;
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -110,6 +118,7 @@
     deleteTask,
     editTaskTitle,
     incrementTaskPomodoro,
+    groupTasksByColumn,
   };
 
   if (typeof module !== "undefined" && module.exports) {
