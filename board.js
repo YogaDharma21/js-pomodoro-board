@@ -106,6 +106,16 @@
     return grouped;
   }
 
+  function filterTasks(tasks, filters) {
+    const f = filters || {};
+    const q = String(f.query || "").trim().toLowerCase();
+    return tasks.filter((t) => {
+      if (f.priority && f.priority !== "all" && t.priority !== f.priority) return false;
+      if (q && !t.title.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -119,6 +129,7 @@
     editTaskTitle,
     incrementTaskPomodoro,
     groupTasksByColumn,
+    filterTasks,
   };
 
   if (typeof module !== "undefined" && module.exports) {
