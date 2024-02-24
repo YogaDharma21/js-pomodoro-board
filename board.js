@@ -116,6 +116,24 @@
     });
   }
 
+  function computeBoardStats(tasks) {
+    let backlog = 0;
+    let doing = 0;
+    let done = 0;
+    let totalCompletedPomodoros = 0;
+    let totalEstimatedPomodoros = 0;
+    tasks.forEach((t) => {
+      if (t.status === "backlog") backlog += 1;
+      else if (t.status === "doing") doing += 1;
+      else if (t.status === "done") done += 1;
+      totalCompletedPomodoros += t.completedPomodoros || 0;
+      totalEstimatedPomodoros += t.estimatePomodoros || 0;
+    });
+    const total = tasks.length;
+    const completionPct = total > 0 ? Math.round((done / total) * 100) : 0;
+    return { total, backlog, doing, done, completionPct, totalCompletedPomodoros, totalEstimatedPomodoros };
+  }
+
   const api = {
     COLUMNS,
     PRIORITIES,
@@ -130,6 +148,7 @@
     incrementTaskPomodoro,
     groupTasksByColumn,
     filterTasks,
+    computeBoardStats,
   };
 
   if (typeof module !== "undefined" && module.exports) {
