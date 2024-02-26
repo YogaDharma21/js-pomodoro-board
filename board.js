@@ -63,7 +63,8 @@
     const task = tasks.find((t) => t.id === taskId);
     if (!task) return tasks;
     const idx = COLUMNS.indexOf(task.status);
-    const nextIdx = (idx + (direction < 0 ? -1 : 1) + COLUMNS.length) % COLUMNS.length;
+    const step = direction < 0 ? -1 : 1;
+    const nextIdx = Math.min(COLUMNS.length - 1, Math.max(0, idx + step));
     return moveTask(tasks, taskId, COLUMNS[nextIdx], nowFn).tasks;
   }
 
