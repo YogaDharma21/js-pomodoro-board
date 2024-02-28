@@ -48,7 +48,7 @@
   }
 
   function moveTask(tasks, taskId, targetStatus, nowFn) {
-
+    if (!COLUMNS.includes(targetStatus)) return { ok: false, tasks };
     const now = typeof nowFn === "function" ? nowFn() : Date.now();
     let found = false;
     const next = tasks.map((t) => {
