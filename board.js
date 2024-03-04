@@ -18,7 +18,8 @@
     if (!title) errors.push("Task title is required.");
     const priority = PRIORITIES.includes(src.priority) ? src.priority : "medium";
     const status = COLUMNS.includes(src.status) ? src.status : "backlog";
-    const estimatePomodoros = Number(src.estimatePomodoros) || 1;
+    const rawEst = Math.floor(Number(src.estimatePomodoros));
+    const estimatePomodoros = Number.isFinite(rawEst) ? Math.min(12, Math.max(1, rawEst)) : 1;
     return {
       ok: errors.length === 0,
       errors,
