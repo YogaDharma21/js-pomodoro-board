@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const Timer = require("../timer.js");
+const Board = require("../board.js");
 
 test("PomodoroTimer formats MM:SS and toggles start/pause/reset", () => {
   assert.equal(Timer.formatClock(1500), "25:00");
@@ -38,4 +39,14 @@ test("PomodoroTimer clamps custom durations and skips phases cleanly", () => {
   st = Timer.skipPhase(st);
   assert.equal(st.mode, "shortBreak");
   assert.equal(st.activeTaskId, "t1");
+});
+
+test("TaskBoard creates, validates, and edits task titles", () => {
+  assert.equal(Board.addTask([], { title: "   " }).ok, false);
+  const added = Board.addTask([], { title: "Study Trees", priority: "high", estimatePomodoros: 99 }, () => "t1");
+  assert.equal(added.ok, true);
+  assert.equal(added.task.estimatePomodoros, 12);
+  const edited = Board.editTaskTitle(added.tasks, "t1", "Study AVL Trees");
+  assert.equal(edited.ok, true);
+  assert.equal(edited.tasks[0].title, "Study AVL Trees");
 });
