@@ -50,3 +50,16 @@ test("TaskBoard creates, validates, and edits task titles", () => {
   assert.equal(edited.ok, true);
   assert.equal(edited.tasks[0].title, "Study AVL Trees");
 });
+
+test("TaskBoard moves columns, clamps status cycling, and toggles done", () => {
+  let tasks = Board.addTask([], { title: "Task 1" }, () => "t1").tasks;
+  assert.equal(Board.moveTask(tasks, "t1", "invalid").ok, false);
+  tasks = Board.cycleTaskStatus(tasks, "t1", -1);
+  assert.equal(tasks[0].status, "backlog");
+  tasks = Board.cycleTaskStatus(tasks, "t1", 1);
+  assert.equal(tasks[0].status, "doing");
+  tasks = Board.toggleTaskDone(tasks, "t1");
+  assert.equal(tasks[0].status, "done");
+  tasks = Board.toggleTaskDone(tasks, "t1");
+  assert.equal(tasks[0].status, "backlog");
+});
