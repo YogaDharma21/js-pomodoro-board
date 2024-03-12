@@ -63,3 +63,15 @@ test("TaskBoard moves columns, clamps status cycling, and toggles done", () => {
   tasks = Board.toggleTaskDone(tasks, "t1");
   assert.equal(tasks[0].status, "backlog");
 });
+
+test("TaskBoard groups by column, filters queries, and increments pomodoros", () => {
+  let tasks = Board.addTask([], { title: "Read Ch1", priority: "low" }, () => "a").tasks;
+  tasks = Board.addTask(tasks, { title: "Lab Quiz", priority: "high" }, () => "b").tasks;
+  tasks = Board.moveTask(tasks, "b", "doing").tasks;
+  tasks = Board.incrementTaskPomodoro(tasks, "b");
+  assert.equal(tasks[1].completedPomodoros, 1);
+  const grouped = Board.groupTasksByColumn(tasks);
+  assert.equal(grouped.backlog.length, 1);
+  assert.equal(grouped.doing.length, 1);
+  assert.equal(Board.filterTasks(tasks, { query: "quiz" }).length, 1);
+});
