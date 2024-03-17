@@ -75,3 +75,14 @@ test("TaskBoard groups by column, filters queries, and increments pomodoros", ()
   assert.equal(grouped.doing.length, 1);
   assert.equal(Board.filterTasks(tasks, { query: "quiz" }).length, 1);
 });
+
+test("TaskBoard computes board statistics accurately on empty and populated lists", () => {
+  assert.equal(Board.computeBoardStats([]).completionPct, 0);
+  const tasks = [
+    { id: "1", title: "A", status: "done", priority: "low", estimatePomodoros: 2, completedPomodoros: 2 },
+    { id: "2", title: "B", status: "backlog", priority: "high", estimatePomodoros: 3, completedPomodoros: 0 },
+  ];
+  const stats = Board.computeBoardStats(tasks);
+  assert.equal(stats.completionPct, 50);
+  assert.equal(stats.totalCompletedPomodoros, 2);
+});
