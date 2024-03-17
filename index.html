@@ -35,6 +35,48 @@
         <button class="btn" type="submit">Apply Durations</button>
       </form>
     </section>
+    <section class="kpi-strip" aria-label="Board metrics">
+      <div class="kpi-box"><div class="kpi-label">To Do</div><div class="kpi-val num" id="kpi-backlog">0</div></div>
+      <div class="kpi-box"><div class="kpi-label">In Progress</div><div class="kpi-val num" id="kpi-doing">0</div></div>
+      <div class="kpi-box"><div class="kpi-label">Done</div><div class="kpi-val num" id="kpi-done">0</div></div>
+      <div class="kpi-box"><div class="kpi-label">Completion</div><div class="kpi-val num" id="kpi-pct">0%</div></div>
+    </section>
+    <section class="card toolbar-card">
+      <form class="form-row" id="task-form" novalidate>
+        <input class="input" id="task-title-input" type="text" maxlength="100" placeholder="Add study task" style="flex:1 1 240px;" required>
+        <select class="select" id="task-prio-input" aria-label="Priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input class="input num" id="task-est-input" type="number" min="1" max="12" value="2" aria-label="Estimated pomodoros" style="width:76px;">
+        <button class="btn btn-primary" type="submit">Add Task</button>
+      </form>
+      <div class="settings-row">
+        <input class="search-pill" id="board-search" type="search" placeholder="Filter tasks" aria-label="Filter tasks">
+        <select class="select" id="board-prio-filter" aria-label="Filter priority">
+          <option value="all">All Priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <p class="error-line" id="board-error" role="alert"></p>
+    </section>
+    <main class="board-grid" aria-label="Task columns">
+      <section class="card" data-col="backlog">
+        <div class="col-head"><h2 class="col-title">To Do</h2><span class="col-count num" id="count-backlog">0</span></div>
+        <div class="task-list" id="col-backlog"></div>
+      </section>
+      <section class="card" data-col="doing">
+        <div class="col-head"><h2 class="col-title">In Progress</h2><span class="col-count num" id="count-doing">0</span></div>
+        <div class="task-list" id="col-doing"></div>
+      </section>
+      <section class="card" data-col="done">
+        <div class="col-head"><h2 class="col-title">Done</h2><span class="col-count num" id="count-done">0</span></div>
+        <div class="task-list" id="col-done"></div>
+      </section>
+    </main>
   </div>
   <script src="timer.js"></script>
   <script src="board.js"></script>
