@@ -162,3 +162,18 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .task-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
 .task-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
 .task-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.prio-high { background: var(--crimson-bg); color: var(--crimson); }
+.prio-medium { background: var(--amber-bg); color: var(--amber); }
+.prio-low { background: var(--blue-bg); color: var(--blue); }
+.phase-chip { background: var(--amber-bg); color: var(--amber); }
