@@ -118,6 +118,14 @@
     });
   }
 
+  function sortTasksByPriority(tasks) {
+    return tasks.slice().sort((a, b) => {
+      const diff = (PRIORITY_WEIGHT[b.priority] || 0) - (PRIORITY_WEIGHT[a.priority] || 0);
+      if (diff !== 0) return diff;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+  }
+
   function computeBoardStats(tasks) {
     let backlog = 0;
     let doing = 0;
@@ -150,6 +158,7 @@
     incrementTaskPomodoro,
     groupTasksByColumn,
     filterTasks,
+    sortTasksByPriority,
     computeBoardStats,
   };
 
