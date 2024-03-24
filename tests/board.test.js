@@ -86,3 +86,13 @@ test("TaskBoard computes board statistics accurately on empty and populated list
   assert.equal(stats.completionPct, 50);
   assert.equal(stats.totalCompletedPomodoros, 2);
 });
+
+test("TaskBoard sorts tasks descending by priority weight", () => {
+  const tasks = [
+    { id: "1", title: "Low", status: "backlog", priority: "low", createdAt: 1 },
+    { id: "2", title: "High", status: "backlog", priority: "high", createdAt: 2 },
+    { id: "3", title: "Med", status: "backlog", priority: "medium", createdAt: 3 },
+  ];
+  const sorted = Board.sortTasksByPriority(tasks);
+  assert.deepEqual(sorted.map((t) => t.id), ["2", "3", "1"]);
+});
