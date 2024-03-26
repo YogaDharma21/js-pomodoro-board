@@ -48,16 +48,23 @@
     return { ok: true, tasks: tasks.concat(res.task), task: res.task, errors: [] };
   }
 
-  function moveTask(tasks, taskId, targetStatus, nowFn) {
-    if (!COLUMNS.includes(targetStatus)) return { ok: false, tasks };
+  function updateTaskById(tasks, taskId, updater, nowFn) {
     const now = typeof nowFn === "function" ? nowFn() : Date.now();
-    let found = false;
+    let changed = false;
     const next = tasks.map((t) => {
       if (t.id !== taskId) return t;
-      found = true;
-      return { ...t, status: targetStatus, updatedAt: now };
+      const updated = updater(t, now);
+      if (!updated) return t;
+      changed = true;
+      return { ...updated, updatedAt: now };
     });
-    return { ok: found, tasks: next };
+    return { tasks: next, changed };
+  }
+
+  function moveTask(tasks, taskId, targetStatus, nowFn) {
+    if (!COLUMNS.includes(targetStatus)) return { ok: false, tasks };
+    const res = updateTaskById(tasks, taskId, (t) => ({ ...t, status: targetStatus }), nowFn);
+    return { ok: res.changed, tasks: res.tasks };
   }
 
   function cycleTaskStatus(tasks, taskId, direction, nowFn) {
