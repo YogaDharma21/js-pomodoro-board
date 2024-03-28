@@ -100,6 +100,10 @@
     return { ok: updated, tasks: next };
   }
 
+  function clearDoneTasks(tasks) {
+    return tasks.filter((t) => t.status !== "done");
+  }
+
   function incrementTaskPomodoro(tasks, taskId, nowFn) {
     const now = typeof nowFn === "function" ? nowFn() : Date.now();
     return tasks.map((t) =>
@@ -162,6 +166,7 @@
     toggleTaskDone,
     deleteTask,
     editTaskTitle,
+    clearDoneTasks,
     incrementTaskPomodoro,
     groupTasksByColumn,
     filterTasks,
