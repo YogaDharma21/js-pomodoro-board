@@ -38,11 +38,59 @@
     };
   }
 
+  function sanitizeSnapshot(raw) {
+    if (!raw || typeof raw !== "object") return createDefaultSnapshot();
+    const rawTasks = Array.isArray(raw.tasks) ? raw.tasks : [];
+    const tasks = [];
+    const seenIds = new Set();
+    rawTasks.forEach((item) => {
+      if (!item || typeof item !== "object") return;
+      const check = Board.validateTaskInput(item);
+      if (!check.ok) return;
+      const id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : null;
+      if (!id || seenIds.has(id)) return;
+      seenIds.add(id);
+      tasks.push({
+        id,
+        ...check.value,
+        completedPomodoros: Number.isInteger(item.completedPomodoros) && item.completedPomodoros >= 0 ? item.completedPomodoros : 0,
+        createdAt: typeof item.createdAt === "number" ? item.createdAt : Date.now(),
+        updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now(),
+      });
+    });
+    const rawTimer = raw.timer && typeof raw.timer === "object" ? raw.timer : {};
+    const d = rawTimer.durations || {};
+    const cleanDurations = {
+      focus: Number.isInteger(d.focus) && d.focus >= 60 && d.focus <= 7200 ? d.focus : Timer.DEFAULT_DURATIONS.focus,
+      shortBreak: Number.isInteger(d.shortBreak) && d.shortBreak >= 60 && d.shortBreak <= 7200 ? d.shortBreak : Timer.DEFAULT_DURATIONS.shortBreak,
+      longBreak: Number.isInteger(d.longBreak) && d.longBreak >= 60 && d.longBreak <= 7200 ? d.longBreak : Timer.DEFAULT_DURATIONS.longBreak,
+    };
+    const baseTimer = Timer.createTimerState({
+      mode: rawTimer.mode,
+      durations: cleanDurations,
+      remainingSeconds: rawTimer.remainingSeconds,
+      running: rawTimer.running,
+      completedFocusCount: rawTimer.completedFocusCount,
+      activeTaskId: rawTimer.activeTaskId,
+    });
+
+    const activeTaskId = baseTimer.activeTaskId;
+    return {
+      timer: {
+        ...baseTimer,
+        running: baseTimer.running,
+        activeTaskId,
+      },
+      tasks,
+    };
+  }
+
   const api = {
     DEFAULT_STATE_KEY,
     createMemoryStorage,
     resolveStorage,
     createDefaultSnapshot,
+    sanitizeSnapshot,
   };
 
   if (typeof module !== "undefined" && module.exports) {
