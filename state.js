@@ -106,6 +106,11 @@
     }
   }
 
+  function clearAppState(storage, key) {
+    const store = resolveStorage(storage);
+    store.removeItem(key || DEFAULT_STATE_KEY);
+  }
+
   const api = {
     DEFAULT_STATE_KEY,
     createMemoryStorage,
@@ -114,6 +119,7 @@
     sanitizeSnapshot,
     loadAppState,
     saveAppState,
+    clearAppState,
   };
 
   if (typeof module !== "undefined" && module.exports) {
