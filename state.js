@@ -85,12 +85,35 @@
     };
   }
 
+  function loadAppState(storage, key) {
+    const store = resolveStorage(storage);
+    try {
+      const raw = store.getItem(key || DEFAULT_STATE_KEY);
+      if (!raw) return { snapshot: createDefaultSnapshot(), warning: null };
+      return { snapshot: sanitizeSnapshot(JSON.parse(raw)), warning: null };
+    } catch (_err) {
+      return { snapshot: createDefaultSnapshot(), warning: "Failed to load board state." };
+    }
+  }
+
+  function saveAppState(snapshot, storage, key) {
+    const store = resolveStorage(storage);
+    try {
+      store.setItem(key || DEFAULT_STATE_KEY, JSON.stringify(snapshot));
+      return { ok: true };
+    } catch (_err) {
+      return { ok: false };
+    }
+  }
+
   const api = {
     DEFAULT_STATE_KEY,
     createMemoryStorage,
     resolveStorage,
     createDefaultSnapshot,
     sanitizeSnapshot,
+    loadAppState,
+    saveAppState,
   };
 
   if (typeof module !== "undefined" && module.exports) {
