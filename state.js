@@ -74,7 +74,8 @@
       activeTaskId: rawTimer.activeTaskId,
     });
 
-    const activeTaskId = baseTimer.activeTaskId;
+    const hasActive = tasks.some((t) => t.id === baseTimer.activeTaskId);
+    const activeTaskId = hasActive ? baseTimer.activeTaskId : null;
     return {
       timer: {
         ...baseTimer,
