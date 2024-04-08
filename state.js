@@ -73,12 +73,16 @@
       completedFocusCount: rawTimer.completedFocusCount,
       activeTaskId: rawTimer.activeTaskId,
     });
-
+    const maxSec = baseTimer.durations[baseTimer.mode];
+    const remainingSeconds = Number.isFinite(rawTimer.remainingSeconds)
+      ? Math.min(maxSec, Math.max(1, Math.floor(rawTimer.remainingSeconds)))
+      : maxSec;
     const hasActive = tasks.some((t) => t.id === baseTimer.activeTaskId);
     const activeTaskId = hasActive ? baseTimer.activeTaskId : null;
     return {
       timer: {
         ...baseTimer,
+        remainingSeconds,
         running: baseTimer.running,
         activeTaskId,
       },
