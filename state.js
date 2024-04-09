@@ -116,6 +116,27 @@
     store.removeItem(key || DEFAULT_STATE_KEY);
   }
 
+  function exportBoardJson(snapshot) {
+    return JSON.stringify({
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      ...snapshot,
+    }, null, 2);
+  }
+
+  function importBoardJson(rawJson) {
+    let parsed;
+    try {
+      parsed = JSON.parse(rawJson);
+    } catch (_err) {
+      return { ok: false, snapshot: null, error: "Invalid JSON syntax." };
+    }
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.tasks)) {
+      return { ok: false, snapshot: null, error: "JSON must include a tasks array." };
+    }
+    return { ok: true, snapshot: sanitizeSnapshot(parsed), error: null };
+  }
+
   const api = {
     DEFAULT_STATE_KEY,
     createMemoryStorage,
@@ -125,6 +146,8 @@
     loadAppState,
     saveAppState,
     clearAppState,
+    exportBoardJson,
+    importBoardJson,
   };
 
   if (typeof module !== "undefined" && module.exports) {
