@@ -83,7 +83,7 @@
       timer: {
         ...baseTimer,
         remainingSeconds,
-        running: baseTimer.running,
+        running: false,
         activeTaskId,
       },
       tasks,
