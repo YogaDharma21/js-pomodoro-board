@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const Timer = require("../timer.js");
 const Board = require("../board.js");
+const State = require("../state.js");
 
 test("PomodoroTimer formats MM:SS and toggles start/pause/reset", () => {
   assert.equal(Timer.formatClock(1500), "25:00");
@@ -95,4 +96,15 @@ test("TaskBoard sorts tasks descending by priority weight", () => {
   ];
   const sorted = Board.sortTasksByPriority(tasks);
   assert.deepEqual(sorted.map((t) => t.id), ["2", "3", "1"]);
+});
+
+test("AppStorageState saves and restores state using memory storage", () => {
+  const mem = State.createMemoryStorage();
+  const tasks = Board.addTask([], { title: "Essay" }, () => "e1").tasks;
+  const snap = { timer: Timer.createTimerState({ activeTaskId: "e1", running: true }), tasks };
+  assert.equal(State.saveAppState(snap, mem).ok, true);
+  const loaded = State.loadAppState(mem);
+  assert.equal(loaded.snapshot.tasks.length, 1);
+  assert.equal(loaded.snapshot.timer.activeTaskId, "e1");
+  assert.equal(loaded.snapshot.timer.running, false);
 });
