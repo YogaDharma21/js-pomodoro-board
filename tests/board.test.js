@@ -108,3 +108,17 @@ test("AppStorageState saves and restores state using memory storage", () => {
   assert.equal(loaded.snapshot.timer.activeTaskId, "e1");
   assert.equal(loaded.snapshot.timer.running, false);
 });
+
+test("AppStorageState repairs corrupt JSON and clears stale activeTaskId", () => {
+  const mem = State.createMemoryStorage();
+  mem.setItem(State.DEFAULT_STATE_KEY, "{broken");
+  const bad = State.loadAppState(mem);
+  assert.deepEqual(bad.snapshot.tasks, []);
+  assert.ok(bad.warning);
+  const repaired = State.sanitizeSnapshot({
+    timer: { mode: "focus", remainingSeconds: 999999, activeTaskId: "missing" },
+    tasks: [],
+  });
+  assert.equal(repaired.timer.activeTaskId, null);
+  assert.equal(repaired.timer.remainingSeconds, Timer.DEFAULT_DURATIONS.focus);
+});
