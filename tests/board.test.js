@@ -122,3 +122,11 @@ test("AppStorageState repairs corrupt JSON and clears stale activeTaskId", () =>
   assert.equal(repaired.timer.activeTaskId, null);
   assert.equal(repaired.timer.remainingSeconds, Timer.DEFAULT_DURATIONS.focus);
 });
+
+test("AppStorageState exports and validates JSON imports", () => {
+  const snap = State.createDefaultSnapshot();
+  const json = State.exportBoardJson(snap);
+  const ok = State.importBoardJson(json);
+  assert.equal(ok.ok, true);
+  assert.equal(State.importBoardJson("{}").ok, false);
+});
