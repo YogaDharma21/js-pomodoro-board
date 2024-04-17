@@ -38,6 +38,14 @@
     };
   }
 
+  function safeJsonParse(raw) {
+    try {
+      return { ok: true, value: JSON.parse(raw) };
+    } catch (_err) {
+      return { ok: false, value: null };
+    }
+  }
+
   function sanitizeSnapshot(raw) {
     if (!raw || typeof raw !== "object") return createDefaultSnapshot();
     const rawTasks = Array.isArray(raw.tasks) ? raw.tasks : [];
@@ -95,7 +103,9 @@
     try {
       const raw = store.getItem(key || DEFAULT_STATE_KEY);
       if (!raw) return { snapshot: createDefaultSnapshot(), warning: null };
-      return { snapshot: sanitizeSnapshot(JSON.parse(raw)), warning: null };
+      const parsed = safeJsonParse(raw);
+      if (!parsed.ok) return { snapshot: createDefaultSnapshot(), warning: "Corrupt board JSON ignored." };
+      return { snapshot: sanitizeSnapshot(parsed.value), warning: null };
     } catch (_err) {
       return { snapshot: createDefaultSnapshot(), warning: "Failed to load board state." };
     }
