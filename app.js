@@ -50,6 +50,22 @@
     function persist() {
       State.saveAppState(appState);
     }
+
+    function renderTimer() {
+      if (clockEl) clockEl.textContent = Timer.formatClock(appState.timer.remainingSeconds);
+      if (sessionsEl) {
+        sessionsEl.textContent = appState.timer.completedFocusCount + " Focus Sessions";
+      }
+      if (startBtn) startBtn.textContent = appState.timer.running ? "Pause" : "Start";
+      phaseBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-phase") === appState.timer.mode);
+      });
+      if (activeBannerEl) {
+        const linked = appState.tasks.find((t) => t.id === appState.timer.activeTaskId);
+        activeBannerEl.textContent = linked ? "Focused on: " + linked.title : "No task linked";
+      }
+    }
+    renderTimer();
   }
 
   if (typeof document !== "undefined") {
