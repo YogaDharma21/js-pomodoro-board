@@ -64,6 +64,9 @@
         const linked = appState.tasks.find((t) => t.id === appState.timer.activeTaskId);
         activeBannerEl.textContent = linked ? "Focused on: " + linked.title : "No task linked";
       }
+      if (appState.timer.running) {
+        document.title = Timer.formatClock(appState.timer.remainingSeconds) + " | Pomodoro Study Board";
+      }
     }
 
     function stopTicker() {
