@@ -65,6 +65,65 @@
         activeBannerEl.textContent = linked ? "Focused on: " + linked.title : "No task linked";
       }
     }
+
+    function stopTicker() {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    }
+
+    function startTicker() {
+
+      intervalId = setInterval(() => {
+        const res = Timer.tickTimer(appState.timer);
+        let tasks = appState.tasks;
+        if (res.event === "focus-complete" && res.completedTaskId) {
+          tasks = Board.incrementTaskPomodoro(tasks, res.completedTaskId);
+        }
+        appState = { ...appState, timer: res.state, tasks };
+        if (!appState.timer.running) {
+          stopTicker();
+          persist();
+        }
+        renderAll();
+      }, 1000);
+    }
+
+    function toggleStartPause() {
+      if (appState.timer.running) {
+        stopTicker();
+        appState = { ...appState, timer: Timer.pauseTimer(appState.timer) };
+      } else {
+        appState = { ...appState, timer: Timer.startTimer(appState.timer) };
+        startTicker();
+      }
+      persist();
+      renderAll();
+    }
+
+    if (startBtn) startBtn.addEventListener("click", toggleStartPause);
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        stopTicker();
+        appState = { ...appState, timer: Timer.resetTimer(appState.timer) };
+        persist(); renderAll();
+      });
+    }
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        stopTicker();
+        appState = { ...appState, timer: Timer.skipPhase(appState.timer) };
+        persist(); renderAll();
+      });
+    }
+    phaseBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopTicker();
+        appState = { ...appState, timer: Timer.switchMode(appState.timer, btn.getAttribute("data-phase")) };
+        persist(); renderAll();
+      });
+    });
     renderTimer();
   }
 
