@@ -69,6 +69,101 @@
       }
     }
 
+    function renderColumn(container, items) {
+      if (!container) return;
+      container.innerHTML = "";
+      items.forEach((task) => {
+        const card = document.createElement("article");
+        card.className = "task-card" + (appState.timer.activeTaskId === task.id ? " is-linked" : "");
+        const title = document.createElement("div");
+        title.className = "task-title";
+        title.textContent = task.title;
+        const meta = document.createElement("div");
+        meta.className = "task-meta";
+        const prio = document.createElement("span");
+        prio.className = "badge prio-" + task.priority;
+        prio.textContent = task.priority;
+        const pomo = document.createElement("span");
+        pomo.className = "num";
+        pomo.textContent = task.completedPomodoros + " / " + task.estimatePomodoros + " pom";
+        meta.append(prio, pomo);
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+        if (task.status !== "backlog") {
+          const backBtn = document.createElement("button");
+          backBtn.type = "button";
+          backBtn.className = "btn btn-sm";
+          backBtn.textContent = "Back";
+          backBtn.addEventListener("click", () => {
+            appState = { ...appState, tasks: Board.cycleTaskStatus(appState.tasks, task.id, -1) };
+            persist(); renderAll();
+          });
+          actions.appendChild(backBtn);
+        }
+        if (task.status !== "done") {
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "btn btn-sm";
+          nextBtn.textContent = "Next";
+          nextBtn.addEventListener("click", () => {
+            const nextTasks = Board.cycleTaskStatus(appState.tasks, task.id, 1);
+            appState = { ...appState, tasks: nextTasks };
+            persist(); renderAll();
+          });
+          actions.appendChild(nextBtn);
+          const linkBtn = document.createElement("button");
+          linkBtn.type = "button";
+          linkBtn.className = "btn btn-sm";
+          linkBtn.textContent = appState.timer.activeTaskId === task.id ? "Unlink" : "Focus";
+          linkBtn.addEventListener("click", () => {
+            const targetId = appState.timer.activeTaskId === task.id ? null : task.id;
+            appState = { ...appState, timer: Timer.assignActiveTask(appState.timer, targetId) };
+            persist(); renderAll();
+          });
+          actions.appendChild(linkBtn);
+        }
+        const doneBtn = document.createElement("button");
+        doneBtn.type = "button";
+        doneBtn.className = "btn btn-sm";
+        doneBtn.textContent = task.status === "done" ? "Reopen" : "Done";
+        doneBtn.addEventListener("click", () => {
+          const nextTasks = Board.toggleTaskDone(appState.tasks, task.id);
+          appState = { ...appState, tasks: nextTasks };
+          persist(); renderAll();
+        });
+        actions.appendChild(doneBtn);
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          const nextTasks = Board.deleteTask(appState.tasks, task.id);
+          appState = { ...appState, tasks: nextTasks };
+          persist(); renderAll();
+        });
+        actions.appendChild(delBtn);
+        card.append(title, meta, actions);
+        container.appendChild(card);
+      });
+    }
+
+    function renderBoard() {
+      const filtered = Board.filterTasks(appState.tasks, filters);
+      const ordered = filters.sortByPriority ? Board.sortTasksByPriority(filtered) : filtered;
+      const grouped = Board.groupTasksByColumn(ordered);
+      renderColumn(colBacklog, grouped.backlog);
+      renderColumn(colDoing, grouped.doing);
+      renderColumn(colDone, grouped.done);
+      if (countBacklog) countBacklog.textContent = String(grouped.backlog.length);
+      if (countDoing) countDoing.textContent = String(grouped.doing.length);
+      if (countDone) countDone.textContent = String(grouped.done.length);
+    }
+
+    function renderAll() {
+      renderTimer();
+      renderBoard();
+    }
+
     function stopTicker() {
       if (intervalId !== null) {
         clearInterval(intervalId);
@@ -127,7 +222,7 @@
         persist(); renderAll();
       });
     });
-    renderTimer();
+    renderAll();
   }
 
   if (typeof document !== "undefined") {
