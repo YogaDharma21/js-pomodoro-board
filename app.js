@@ -157,6 +157,11 @@
       if (countBacklog) countBacklog.textContent = String(grouped.backlog.length);
       if (countDoing) countDoing.textContent = String(grouped.doing.length);
       if (countDone) countDone.textContent = String(grouped.done.length);
+      const stats = Board.computeBoardStats(appState.tasks);
+      if (kpiBacklog) kpiBacklog.textContent = String(stats.backlog);
+      if (kpiDoing) kpiDoing.textContent = String(stats.doing);
+      if (kpiDone) kpiDone.textContent = String(stats.done);
+      if (kpiPct) kpiPct.textContent = stats.completionPct + "%";
     }
 
     function renderAll() {
