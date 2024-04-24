@@ -222,6 +222,26 @@
         persist(); renderAll();
       });
     });
+
+    if (taskForm) {
+      taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (errorEl) errorEl.textContent = "";
+        const res = Board.addTask(appState.tasks, {
+          title: taskTitleEl ? taskTitleEl.value : "",
+          priority: taskPrioEl ? taskPrioEl.value : "medium",
+          estimatePomodoros: taskEstEl ? taskEstEl.value : 1,
+        });
+        if (!res.ok) {
+          if (errorEl) errorEl.textContent = res.errors.join(" ");
+          return;
+        }
+        appState = { ...appState, tasks: res.tasks };
+        persist();
+        if (taskTitleEl) taskTitleEl.value = "";
+        renderAll();
+      });
+    }
     renderAll();
   }
 
