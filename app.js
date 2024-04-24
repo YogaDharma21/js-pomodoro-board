@@ -247,6 +247,9 @@
         renderAll();
       });
     }
+
+    if (searchEl) searchEl.addEventListener("input", () => { filters.query = searchEl.value; renderBoard(); });
+    if (prioFilterEl) prioFilterEl.addEventListener("change", () => { filters.priority = prioFilterEl.value; renderBoard(); });
     renderAll();
   }
 
