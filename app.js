@@ -250,6 +250,22 @@
 
     if (searchEl) searchEl.addEventListener("input", () => { filters.query = searchEl.value; renderBoard(); });
     if (prioFilterEl) prioFilterEl.addEventListener("change", () => { filters.priority = prioFilterEl.value; renderBoard(); });
+
+    if (durFocus) durFocus.value = String(Math.round(appState.timer.durations.focus / 60));
+    if (durShort) durShort.value = String(Math.round(appState.timer.durations.shortBreak / 60));
+    if (durLong) durLong.value = String(Math.round(appState.timer.durations.longBreak / 60));
+    if (durForm) {
+      durForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const updated = Timer.updateDurations(appState.timer, {
+          focus: durFocus ? durFocus.value : 25,
+          shortBreak: durShort ? durShort.value : 5,
+          longBreak: durLong ? durLong.value : 15,
+        });
+        appState = { ...appState, timer: updated };
+        persist(); renderAll();
+      });
+    }
     renderAll();
   }
 
