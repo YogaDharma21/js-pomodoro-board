@@ -132,6 +132,17 @@
           persist(); renderAll();
         });
         actions.appendChild(doneBtn);
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-sm";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+          const nextTitle = typeof window !== "undefined" && typeof window.prompt === "function" ? window.prompt("Task title:", task.title) : null;
+          if (nextTitle === null) return;
+          const res = Board.editTaskTitle(appState.tasks, task.id, nextTitle);
+          if (res.ok) { appState = { ...appState, tasks: res.tasks }; persist(); renderAll(); }
+        });
+        actions.appendChild(editBtn);
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "btn btn-sm";
@@ -264,6 +275,14 @@
         });
         appState = { ...appState, timer: updated };
         persist(); renderAll();
+      });
+    }
+
+    if (sortPrioBtn) {
+      sortPrioBtn.addEventListener("click", () => {
+        filters.sortByPriority = !filters.sortByPriority;
+        sortPrioBtn.textContent = filters.sortByPriority ? "Sort: Priority (On)" : "Sort: Priority";
+        renderBoard();
       });
     }
     renderAll();
