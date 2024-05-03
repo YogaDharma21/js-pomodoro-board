@@ -317,6 +317,19 @@
         reader.readAsText(file);
       });
     }
+
+    document.addEventListener("keydown", (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === " ") {
+        e.preventDefault();
+        toggleStartPause();
+      } else if (e.key.toLowerCase() === "r") {
+        stopTicker();
+        appState = { ...appState, timer: Timer.resetTimer(appState.timer) };
+        persist(); renderAll();
+      }
+    });
     renderAll();
   }
 
