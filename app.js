@@ -285,6 +285,38 @@
         renderBoard();
       });
     }
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        const json = State.exportBoardJson(appState);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "pomodoro-board.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+    if (importInput) {
+      importInput.addEventListener("change", () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = State.importBoardJson(String(reader.result || ""));
+          if (!res.ok) {
+            if (errorEl) errorEl.textContent = res.error;
+          } else {
+            stopTicker();
+            appState = res.snapshot;
+            persist(); renderAll();
+          }
+          importInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+    }
     renderAll();
   }
 
