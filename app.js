@@ -330,6 +330,13 @@
         persist(); renderAll();
       }
     });
+
+    if (clearDoneBtn) {
+      clearDoneBtn.addEventListener("click", () => {
+        appState = { ...appState, tasks: Board.clearDoneTasks(appState.tasks) };
+        persist(); renderAll();
+      });
+    }
     renderAll();
   }
 
