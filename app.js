@@ -107,7 +107,9 @@
           nextBtn.textContent = "Next";
           nextBtn.addEventListener("click", () => {
             const nextTasks = Board.cycleTaskStatus(appState.tasks, task.id, 1);
-            appState = { ...appState, tasks: nextTasks };
+            const moved = nextTasks.find((t) => t.id === task.id);
+            const nextTimer = moved && moved.status === "done" && appState.timer.activeTaskId === task.id ? Timer.assignActiveTask(appState.timer, null) : appState.timer;
+            appState = { ...appState, tasks: nextTasks, timer: nextTimer };
             persist(); renderAll();
           });
           actions.appendChild(nextBtn);
@@ -128,7 +130,9 @@
         doneBtn.textContent = task.status === "done" ? "Reopen" : "Done";
         doneBtn.addEventListener("click", () => {
           const nextTasks = Board.toggleTaskDone(appState.tasks, task.id);
-          appState = { ...appState, tasks: nextTasks };
+          const toggled = nextTasks.find((t) => t.id === task.id);
+          const nextTimer = toggled && toggled.status === "done" && appState.timer.activeTaskId === task.id ? Timer.assignActiveTask(appState.timer, null) : appState.timer;
+          appState = { ...appState, tasks: nextTasks, timer: nextTimer };
           persist(); renderAll();
         });
         actions.appendChild(doneBtn);
@@ -149,7 +153,8 @@
         delBtn.textContent = "Delete";
         delBtn.addEventListener("click", () => {
           const nextTasks = Board.deleteTask(appState.tasks, task.id);
-          appState = { ...appState, tasks: nextTasks };
+          const nextTimer = appState.timer.activeTaskId === task.id ? Timer.assignActiveTask(appState.timer, null) : appState.timer;
+          appState = { ...appState, tasks: nextTasks, timer: nextTimer };
           persist(); renderAll();
         });
         actions.appendChild(delBtn);
