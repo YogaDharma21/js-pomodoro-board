@@ -211,3 +211,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 }
 .settings-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .error-line { color: var(--crimson); font-size: 12px; margin: 8px 0 0; min-height: 16px; }
+
+.task-card.is-linked {
+  border-color: var(--amber);
+  background: var(--amber-bg);
+}
