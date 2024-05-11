@@ -193,7 +193,7 @@
     }
 
     function startTicker() {
-
+      if (intervalId !== null) return;
       intervalId = setInterval(() => {
         const res = Timer.tickTimer(appState.timer);
         let tasks = appState.tasks;
