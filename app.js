@@ -344,6 +344,23 @@
         persist(); renderAll();
       });
     }
+
+    if (seedBtn) {
+      seedBtn.addEventListener("click", () => {
+        if (appState.tasks.length > 0) return;
+        let tasks = appState.tasks;
+        [
+          { title: "Review data structures notes", priority: "high", estimatePomodoros: 2 },
+          { title: "Solve 3 practice exercises", priority: "medium", estimatePomodoros: 3 },
+          { title: "Clean up project README", priority: "low", estimatePomodoros: 1 },
+        ].forEach((spec) => {
+          const res = Board.addTask(tasks, spec);
+          if (res.ok) tasks = res.tasks;
+        });
+        appState = { ...appState, tasks };
+        persist(); renderAll();
+      });
+    }
     renderAll();
   }
 
