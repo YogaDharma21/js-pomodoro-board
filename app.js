@@ -66,6 +66,8 @@
       }
       if (appState.timer.running) {
         document.title = Timer.formatClock(appState.timer.remainingSeconds) + " | Pomodoro Study Board";
+      } else {
+        document.title = "Pomodoro Study Board";
       }
     }
 
