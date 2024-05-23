@@ -130,3 +130,14 @@ test("AppStorageState exports and validates JSON imports", () => {
   assert.equal(ok.ok, true);
   assert.equal(State.importBoardJson("{}").ok, false);
 });
+
+test("Completing a focus tick awards a pomodoro to the linked task", () => {
+  let tasks = Board.addTask([], { title: "Algorithms", priority: "high" }, () => "alg1").tasks;
+  let timer = Timer.createTimerState({ remainingSeconds: 1, running: true, activeTaskId: "alg1" });
+  const tickRes = Timer.tickTimer(timer);
+  assert.equal(tickRes.event, "focus-complete");
+  if (tickRes.completedTaskId) {
+    tasks = Board.incrementTaskPomodoro(tasks, tickRes.completedTaskId);
+  }
+  assert.equal(tasks[0].completedPomodoros, 1);
+});
