@@ -13,3 +13,11 @@ Vanilla JS study timer and 3-column task board with localStorage persistence.
 ## Persistence and Backup
 - Saves timer preferences and task state under `localStorage` key `pomodoro_board_v1`.
 - Exports and imports validated JSON snapshots cleanly.
+
+## Shortcuts and Testing
+- `Space`: Start or Pause timer when no input field is focused.
+- `R`: Reset the current timer phase.
+
+```bash
+node --test tests/board.test.js
+```
