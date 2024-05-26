@@ -362,6 +362,15 @@
         persist(); renderAll();
       });
     }
+
+    if (resetBoardBtn) {
+      resetBoardBtn.addEventListener("click", () => {
+        stopTicker();
+        State.clearAppState();
+        appState = State.createDefaultSnapshot();
+        renderAll();
+      });
+    }
     renderAll();
   }
 
