@@ -55,6 +55,7 @@
       if (clockEl) clockEl.textContent = Timer.formatClock(appState.timer.remainingSeconds);
       if (sessionsEl) {
         sessionsEl.textContent = appState.timer.completedFocusCount + " Focus Sessions";
+        sessionsEl.className = "badge phase-chip num" + (appState.timer.mode === "shortBreak" ? " is-short" : appState.timer.mode === "longBreak" ? " is-long" : "");
       }
       if (startBtn) startBtn.textContent = appState.timer.running ? "Pause" : "Start";
       phaseBtns.forEach((btn) => {
